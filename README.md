@@ -17,13 +17,13 @@ I engineered a **repeatable, multi-tenant platform** with a clear separation of 
 ## System Architecture
 
 ```mermaid
-flowchart TB
-    Caller["Inbound Call<br/>FR / EN / HE"] --> Twilio["Twilio Telephony & SMS"]
-    Twilio --> Dispatcher["Retell AI Dispatcher Agent"]
-    Dispatcher --> VoiceAgent["Language-Specific Ordering Agent<br/>EN / FR / HE"]
-    VoiceAgent <-->|"14 Real-Time Tool Calls"| API["FastAPI Backend<br/>Railway"]
-    API <--> DB[("PostgreSQL / Supabase<br/>8 Relational Tables")]
-    API -->|"PDF Menu Parsing & QA"| Claude["Anthropic Claude API"]
-    Operator["Ops Team"] -->|"Checkboxes & PDF Upload"| Airtable["Airtable Ops Hub<br/>7 Tables & 4 Automations"]
-    Airtable -->|"Authenticated Webhooks"| API
-    API -->|"Sync Status, QA Score & Daily Stats"| Airtable
+graph TD
+    Caller[Inbound Call - FR, EN, HE] --> Twilio[Twilio Telephony and SMS]
+    Twilio --> Dispatcher[Retell AI Dispatcher Agent]
+    Dispatcher --> VoiceAgent[Ordering Agent - EN, FR, HE]
+    VoiceAgent <-->|14 Real-Time Tool Calls| API[FastAPI Backend on Railway]
+    API <--> DB[(PostgreSQL on Supabase)]
+    API -->|PDF Menu Parsing and QA| Claude[Anthropic Claude API]
+    Operator[Ops Team] -->|Checkboxes and PDF Upload| Airtable[Airtable Ops Hub]
+    Airtable -->|Authenticated Webhooks| API
+    API -->|Sync Status, QA Score, Daily Stats| Airtable
