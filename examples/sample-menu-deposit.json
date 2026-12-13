@@ -1,0 +1,27 @@
+{
+  "restaurant_code": "demo_bistro_01",
+  "source_language": "fr",
+  "status": "done",
+  "qa_report": {
+    "quality_status": "passed",
+    "quality_score": 95,
+    "items_created": 24,
+    "options_created": 50,
+    "quality_notes": "All categories, prices, and modifier groups parsed cleanly."
+  },
+  "sample_items": [
+    {
+      "item_code": "classic_margherita",
+      "name": "Pizza Margherita",
+      "short_spoken_name": "Margherita",
+      "recognition_hints": ["margarita", "margherita", "cheese pizza"],
+      "category": "Pizzas",
+      "price": 12.50,
+      "available": true,
+      "options": [
+        { "group": "Sauce", "choices": ["Garlic", "Spicy Oil"], "required": false },
+        { "group": "Extras", "choices": ["Burrata (+3.00)", "Olives (+1.50)"], "required": false }
+      ]
+    }
+  ]
+}

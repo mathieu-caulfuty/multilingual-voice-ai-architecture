@@ -1,0 +1,24 @@
+{
+  "call_session_id": "sess_demo_84920",
+  "restaurant_code": "demo_bistro_01",
+  "agent_language": "en",
+  "customer": {
+    "full_name": "Alex Martin",
+    "confirmed_phone": "+15550192834"
+  },
+  "order": {
+    "order_type": "pickup",
+    "scheduled_pickup_time": "19:45",
+    "payment_method": "payment_link_sms",
+    "items": [
+      {
+        "menu_item_id": "classic_margherita",
+        "quantity": 2,
+        "selected_options": ["Spicy Oil", "Burrata (+3.00)"],
+        "unit_price": 15.50,
+        "line_total": 31.00
+      }
+    ],
+    "total_amount": 31.00
+  }
+}
