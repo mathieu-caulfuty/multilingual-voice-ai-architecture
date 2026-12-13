@@ -18,12 +18,12 @@ I engineered a **repeatable, multi-tenant platform** with a clear separation of 
 
 ```mermaid
 flowchart TB
-    Caller[Inbound Call<br/>FR / EN / HE] --> Twilio[Twilio Telephony & SMS]
-    Twilio --> Dispatcher[Retell AI Dispatcher Agent]
-    Dispatcher --> VoiceAgent[Language-Specific Ordering Agent<br/>EN / FR / HE]
-    VoiceAgent <-->|14 Real-Time Tool Calls| API[FastAPI Backend<br/>Railway]
-    API <--> DB[(PostgreSQL / Supabase<br/>8 Relational Tables)]
-    API -->|PDF Menu Parsing & QA| Claude[Anthropic Claude API]
-    Operator[Ops Team] -->|Checkboxes & PDF Upload| Airtable[Airtable Ops Hub<br/>7 Tables & 4 Automations]
-    Airtable -->|Authenticated Webhooks| API
-    API -->|Sync Status, QA Score & Daily Stats| Airtable
+    Caller["Inbound Call<br/>FR / EN / HE"] --> Twilio["Twilio Telephony & SMS"]
+    Twilio --> Dispatcher["Retell AI Dispatcher Agent"]
+    Dispatcher --> VoiceAgent["Language-Specific Ordering Agent<br/>EN / FR / HE"]
+    VoiceAgent <-->|"14 Real-Time Tool Calls"| API["FastAPI Backend<br/>Railway"]
+    API <--> DB[("PostgreSQL / Supabase<br/>8 Relational Tables")]
+    API -->|"PDF Menu Parsing & QA"| Claude["Anthropic Claude API"]
+    Operator["Ops Team"] -->|"Checkboxes & PDF Upload"| Airtable["Airtable Ops Hub<br/>7 Tables & 4 Automations"]
+    Airtable -->|"Authenticated Webhooks"| API
+    API -->|"Sync Status, QA Score & Daily Stats"| Airtable
