@@ -16,14 +16,31 @@ I engineered a **repeatable, multi-tenant platform** with a clear separation of 
 
 ## System Architecture
 
-```mermaid
-flowchart TD
-    Caller[Inbound Call - FR EN HE] --> Twilio[Twilio Telephony and SMS]
-    Twilio --> Dispatcher[Retell AI Dispatcher Agent]
-    Dispatcher --> VoiceAgent[Ordering Agent - EN FR HE]
-    VoiceAgent -->|14 Real-Time Tool Calls| API[FastAPI Backend on Railway]
-    API -->|Read and Write| DB[(PostgreSQL on Supabase)]
-    API -->|PDF Menu Parsing and QA| Claude[Anthropic Claude API]
-    Operator[Ops Team] -->|Checkboxes and PDF Upload| Airtable[Airtable Ops Hub]
-    Airtable -->|Authenticated Webhooks| API
-    API -->|Sync Status and Daily Stats| Airtable
+```text
+  [ Inbound Phone Call (FR / EN / HE) ]
+                    │
+                    ▼
+        [ Twilio Telephony & SMS ]
+                    │
+                    ▼
+      [ Retell AI Dispatcher Agent ]
+                    │
+                    ▼
+   [ Language Ordering Agent (EN / FR / HE) ]
+                    │
+         14 Real-Time Tool Calls
+                    ▼
+     ┌──────────────────────────────┐        PDF Parsing & QA        ┌───────────────────────┐
+     │   FastAPI Backend (Railway)  │ ─────────────────────────────► │  Anthropic Claude API │
+     └──────────────┬───────────────┘                                └───────────────────────┘
+                    │
+          ┌─────────┴─────────┐
+          ▼                   ▼
+┌───────────────────┐  ┌─────────────────────────────────────────┐
+│    PostgreSQL     │  │          Airtable Ops Hub               │
+│ (Supabase - 8 tbl)│  │   (7 Tables & 4 Automated Webhooks)     │
+└───────────────────┘  └───────────────────▲─────────────────────┘
+                                           │
+                               Checkboxes & PDF Menu Upload
+                                           │
+                                    [ Operations Team ]
